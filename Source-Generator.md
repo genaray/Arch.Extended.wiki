@@ -1,4 +1,4 @@
-# Systems source generator
+## Systems source generator
 
 The `Arch.System.SourceGenerator` package provides some code generation utils. 
 With them, queries can be written virtually by themselves which saves some boilerplate code. 
