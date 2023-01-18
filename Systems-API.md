@@ -3,7 +3,7 @@ Systems offer a number of functions that support this, systems can also be group
 
 The system API can also be used completely without the source generator.
 
-## Code sample
+# Code sample
 
 In the following example a small system to update the position of entities to demonstrate the API more closely: 
 ```cs
