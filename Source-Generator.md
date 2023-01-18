@@ -1,4 +1,4 @@
-## Systems source generator
+# Systems source generator
 
 The `Arch.System.SourceGenerator` package provides some code generation utils. 
 With them, queries can be written virtually by themselves which saves some boilerplate code. 
@@ -10,7 +10,7 @@ The generated methods can also be called manually.
 
 > Classes using the source generation should be within a namespace, the global one is NOT supported at the moment.
 
-## Syntax
+# Syntax
 
 `Arch.System` provides some attributes that can be used for code generation. 
 These can be arranged and used arbitrarily.
@@ -33,7 +33,7 @@ There are also non generic versions of those attributes for projects using `.Net
 
 Let us now look at some example.
 
-## Query Methods in BaseSystem
+# Query Methods in BaseSystem
 
 It makes most sense to use the generator directly in the `BaseSystem`. 
 If this is the case, the `BaseSystem.Update` method is automatically generated and the queries are called in order.
@@ -97,7 +97,7 @@ public partial class MovementSystem : BaseSystem<World, GameTime>
 }
 ```
 
-## Query Methods in custom classes
+# Query Methods in custom classes
 
 Queries can be generated in any class, in the following example a move and a hit query is generated and used for the class.
 This is useful to group and reuse queries.
