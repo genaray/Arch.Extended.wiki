@@ -1,4 +1,4 @@
-Sometimes you want or need to reference other entities somehow.... but what is the best way to do that? You could store your own lists in components, but that is unfortunately always a lot of effort.
+Sometimes you want or need to reference other entities... but what is the best way to do that? You could store your own lists in components, but that is unfortunately always a lot of effort.
 
 That's why there are "Relationships". 
 
@@ -25,3 +25,4 @@ foreach(var child in parentOfRelation){
 parent.RemoveRelationship<ParentOf>(childOne);
 parent.RemoveRelationship<ParentOf>(childTwo);
 ```
+> Adding a relationship for the first time acts as a structural change for both the source and the target entity
