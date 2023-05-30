@@ -12,16 +12,22 @@ var parent = world.Create();
 var childOne = world.Create();
 var childTwo = world.Create();
 
+// Adds relations between entities.
 parent.AddRelationship<ParentOf>(childOne);
 parent.AddRelationship<ParentOf>(childTwo, new ParentOf(...));
 
+// Has, get and set relation
 var hasRelationship = parent.HasRelationship<ParentOf>();
+var relationToChildOne = parent.GetRelationship<ParentOf>(childOne);
+parent.SetRelationship<ParentOf>(childOne, new ParentOf());
 
-ref var parentOfRelation = ref parent.GetRelationship<ParentOf>();
+// Iterate all relations
+ref var parentOfRelation = ref parent.GetRelationships<ParentOf>();
 foreach(var child in parentOfRelation){
    ...
 }
 
+// Remove relations. 
 parent.RemoveRelationship<ParentOf>(childOne);
 parent.RemoveRelationship<ParentOf>(childTwo);
 ```
