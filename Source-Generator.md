@@ -155,3 +155,17 @@ public static partial class MyQueries{
 MyQueries.MoveEntitiesQuery(someWorld, 10.0f);  // World is always required for the generated method, 10.0f is the [Data] parameter
 MyQueries.DamageEntitiesQuery(someWorld);
 ```
+
+# Project configuration using sources
+
+If you don't use the nugget but the source, you have to make sure that the Sourcegenerator is linked appropriately. 
+To do this, you must store the Sourcegenerator appropriately in the .csproj of your project. 
+
+```csharp
+  <ItemGroup>
+    ...
+    <ProjectReference Include="..\Arch\src\Arch\Arch.csproj" />                        // In case you use Arch by source
+    <ProjectReference Include="..\Arch.Extended\Arch.System\Arch.System.csproj" />     // In case you also use Arch.System by source
+    <ProjectReference Include="..\Arch.Extended\Arch.System.SourceGenerator\Arch.System.SourceGenerator.csproj" OutputItemType="Analyzer" ReferenceOutputAssembly="false" />
+  </ItemGroup>
+```
