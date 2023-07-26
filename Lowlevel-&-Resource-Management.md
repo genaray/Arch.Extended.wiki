@@ -1,6 +1,12 @@
 To reduce the GC pressure the lowlevel extension has some classes and data structures that make use of native memory.
 The best part is that this is fast and blittable and can be natively included in any component.
 
+Supported data structures:
+- `UnsafeArray<T>`
+- `UnsafeList<T>`
+- `UnsafeStack<T>`
+- `UnsafeQueue<T>`
+
 # Array sample
 ```csharp
 // Create (Using automatically disposes)
