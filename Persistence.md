@@ -12,7 +12,7 @@ var worldJson = ArchSerializer.Serialize(_world);   // Serialize your world to a
 _world = ArchSerializer.Deserialize(worldJson);     // Deserialize it from a json-string.
 
 var entityJson = ArchSerializer.Serialize(someEntity);  // Serialize single Entity to json.
-ArchSerializer.Deserialize(_world, someEntity);         // Entity is being deserialized to the given world. 
+ArchSerializer.Deserialize(_world, entityJson);         // Entity is being deserialized to the given world. 
 
 // Example Custom Serializer for Sprites
 public class SpriteSerializer : IJsonFormatter<Sprite>
