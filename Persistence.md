@@ -6,14 +6,30 @@ JSON is the ultimate data exchange format. If you don't know it, you should real
 
 ```csharp
 // Initialize the Serializer, and inject custom ones to handle classes or structs in a specific way.
-ArchSerializer.Initialize(new SpriteSerializer{GraphicsDevice = GraphicsDevice});
+ArchSerializer.Initialize(new SpriteSerializer{GraphicsDevice = GraphicsDevice}, ...);
 
 var worldJson = ArchSerializer.Serialize(_world);   // Serialize your world to a json-string
 _world = ArchSerializer.Deserialize(worldJson);     // Deserialize it from a json-string.
 
 var entityJson = ArchSerializer.Serialize(someEntity);  // Serialize single Entity to json.
 ArchSerializer.Deserialize(_world, someEntity);         // Entity is being deserialized to the given world. 
+
+// Example Custom Serializer for Sprites
+public class SpriteSerializer : IJsonFormatter<Sprite>
+{
+    public void Serialize(ref JsonWriter writer, Sprite value, IJsonFormatterResolver formatterResolver)
+    {
+        ...
+    }
+
+    public Sprite Deserialize(ref JsonReader reader, IJsonFormatterResolver formatterResolver)
+    {
+        ...
+    }
+}
 ```
+
+Since the package uses UTF8Json under the hood, you can easily extend it at any time. For an insight into how to create custom serializers, check out the [project](https://github.com/neuecc/Utf8Json) itself!
 
 # Binary
 > WIP - Coming soon.
