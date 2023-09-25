@@ -1,4 +1,4 @@
-To reduce the GC pressure the lowlevel extension has some classes and data structures that make use of native memory.
+To reduce the GC pressure the low-level extension has some classes and data structures that make use of native memory.
 The best part is that this is fast and blittable and can be natively included in any component.
 
 Supported data structures:
@@ -6,6 +6,11 @@ Supported data structures:
 - `UnsafeList<T>`
 - `UnsafeStack<T>`
 - `UnsafeQueue<T>`
+- `UnsafeJaggedArray<T>`
+
+Additional data structures:
+- `JaggedArray<T>`
+- `SparseJaggedArray<T>`
 
 # Array sample
 ```csharp
