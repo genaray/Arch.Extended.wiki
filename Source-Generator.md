@@ -160,7 +160,6 @@ MyQueries.DamageEntitiesQuery(someWorld);
 Since the latest version, the source generator also supports multithreaded/parallel queries. All you have to do is set the attribute in the query attribute, the rest happens automatically. However, this only works for static methods.
 
 ```csharp
-...
 [Query(Parallel = true)]  // Method is being called by Archs multithreading. 
 [MethodImpl(MethodImplOptions.AggressiveInlining)]
 public static void MoveEntities([Data] in float time, ref Position pos, ref Velocity vel){
