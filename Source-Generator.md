@@ -15,7 +15,7 @@ The generated methods can also be called manually.
 `Arch.System` provides some attributes that can be used for code generation. 
 These can be arranged and used arbitrarily.
 
-- `[Query]` > Update marks some method so that the code generator makes a query out of it.
+- `[Query(Parallel = bool)]` > Update marks some method so that the code generator makes a query out of it.
 - `[All<T0...T25>]` > Mirrors `QueryDescription.All`, defines which components an entity needs.
 - `[Any<T0...T25>]` > Mirrors `QueryDescription.Any`, defines that an entity needs at least one of the components.
 - `[None<T0...T25>]` > Mirrors `QueryDescription.None`, defines that an entity should have none of those components.
@@ -154,6 +154,19 @@ public static partial class MyQueries{
 // Instantiate class and call the generated methods 
 MyQueries.MoveEntitiesQuery(someWorld, 10.0f);  // World is always required for the generated method, 10.0f is the [Data] parameter
 MyQueries.DamageEntitiesQuery(someWorld);
+```
+
+# Parallel / Multithreaded Querys
+Since the latest version, the source generator also supports multithreaded/parallel queries. All you have to do is set the attribute in the query attribute, the rest happens automatically. However, this only works for static methods.
+
+```csharp
+...
+[Query(Parallel = true)]  // Method is being called by Archs multithreading. 
+[MethodImpl(MethodImplOptions.AggressiveInlining)]
+public static void MoveEntities([Data] in float time, ref Position pos, ref Velocity vel){
+    pos.X += time * vel.X;
+    pos.Y += time * vel.Y;
+}
 ```
 
 # Project configuration using sources
